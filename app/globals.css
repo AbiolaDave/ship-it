@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #14213d; --color-sand: #e8eee8; --color-gold: #f2a900;
+  --color-leaf: #1f7a4d; --color-brick: #b5432b;
+  --font-sans: var(--font-bric), ui-sans-serif, system-ui, sans-serif;
+}
+body {
+  min-height: 100vh; color: var(--color-ink); font-family: var(--font-sans);
+  background: radial-gradient(1100px 480px at 90% -10%, #ffe7a3 0, transparent 60%), radial-gradient(900px 500px at -10% 5%, #bfe3cf 0, transparent 55%), var(--color-sand);
+}
+.pattern { background: repeating-linear-gradient(45deg, #14213d 0 10px, #f2a900 10px 20px, #1f7a4d 20px 30px); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.rounded { border-radius: 14px; }
+.bg-white:not([class*="shadow-"]) { box-shadow: 0 1px 2px rgb(20 33 61 / .06), 0 8px 24px rgb(20 33 61 / .07); }
+input, textarea, select { border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--color-leaf); box-shadow: 0 0 0 4px rgb(31 122 77 / .18); }
+button { border-radius: 12px; cursor: pointer; transition: transform .15s, box-shadow .15s, opacity .15s; }
+button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(20 33 61 / .2); }
+button:disabled { cursor: not-allowed; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes glow { 50% { opacity: .5; } }
+@keyframes puff { 0% { opacity: .7; transform: translateY(0) scale(.6); } 100% { opacity: 0; transform: translateY(-46px) scale(1.5); } }
+.spin { animation: spin 1s linear infinite; }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+.puff { animation: puff 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .spin, .glow, .puff { animation: none; } button { transition: none; } }
