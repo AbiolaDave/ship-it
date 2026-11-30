@@ -5,7 +5,8 @@ import { items } from "@/data/shop";
 export async function POST(req: Request) {
   const s = await getSession();
   if (!s) return Response.json({ error: "Log in first." }, { status: 401 });
-  const it = items.find((i) => i.id === (await req.json()).itemId);
+  const { itemId } = await req.json();
+  const it = items.find((i) => i.id === itemId);
   if (!it) return Response.json({ error: "Item not found." }, { status: 404 });
   await db();
   const update: any = { $inc: { coins: -it.cost }, $addToSet: { owned: it.id } };
