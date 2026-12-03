@@ -2,8 +2,7 @@
 export const CRIT = 15; // below this on energy or battery, a NEW level waits a few minutes
 const SLOT = 3 * 60000; // NEPA changes every 3 minutes
 const MINUTE = 60000;
-const ENERGY_DRAIN = 1;
-const FAN_ENERGY_DRAIN = 0.25;
+const ENERGY_RECOVERY = 6;
 const BATTERY_DRAIN = 0.5;
 const BATTERY_CHARGE = 2;
 const raw = (id: string, slot: number) => {
@@ -25,7 +24,7 @@ export function settle(u: any, now = Date.now()) {
   const mins = Math.max(0, Math.floor((now - from) / MINUTE));
   for (let i = 1; i <= mins; i++) {
     const at = from + i * MINUTE;
-    e = Math.max(0, e - (owned.includes("fan") ? FAN_ENERGY_DRAIN : ENERGY_DRAIN));
+    e = Math.min(100, e + ENERGY_RECOVERY);
     if (generatorOn(owned, u.genUntil, at)) b = 100;
     else if (powerOn(String(u._id), owned, u.genUntil, at)) b = Math.min(100, b + BATTERY_CHARGE);
     else b = Math.max(0, b - BATTERY_DRAIN);
